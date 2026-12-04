@@ -22,8 +22,10 @@
         .note{margin:16px 0 0;color:var(--muted);font-size:.81rem;text-align:center}.hint{margin:-5px 0 17px;color:var(--muted);font-size:.84rem}
         .code-trigger{position:fixed;top:50%;right:0;z-index:20;width:46px;height:46px;padding:0;border:1px solid var(--border);border-right:0;border-radius:8px 0 0 8px;background:var(--surface);color:var(--primary);font-size:1.25rem;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(15,23,42,.14);transform:translateY(-50%)}
         .code-trigger span{display:block;transition:transform .2s}.code-trigger[aria-expanded="true"] span{transform:rotate(180deg)}
-        .code-drawer{position:fixed;z-index:30;top:0;right:0;width:min(480px,calc(100vw - 24px));height:100vh;padding:24px;border-left:1px solid var(--border);background:var(--surface);box-shadow:-20px 0 50px rgba(15,23,42,.16);transform:translateX(100%);transition:transform .24s ease;overflow:auto}.code-drawer.open{transform:translateX(0)}
-        .drawer-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}.drawer-header h2{margin:0;font-size:1.15rem}.drawer-header p{margin:3px 0 0;color:var(--muted);font-size:.84rem}.close-code{flex:none;width:36px;height:36px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--text);font-size:1.15rem;cursor:pointer}
+        .code-drawer{position:fixed;z-index:30;top:0;right:0;width:min(520px,calc(100vw - 24px));height:100vh;padding:24px;border-left:1px solid var(--border);background:var(--surface);box-shadow:-20px 0 50px rgba(15,23,42,.16);transform:translateX(100%);transition:transform .24s ease;overflow:auto}.code-drawer.open{transform:translateX(0)}
+        .code-backdrop{position:fixed;z-index:25;inset:0;background:rgba(15,23,42,.12);pointer-events:none;backdrop-filter:blur(2.5px);-webkit-backdrop-filter:blur(2.5px);visibility:hidden}.code-backdrop.open{visibility:visible!important;pointer-events:auto}
+        body.code-drawer-open .card,body.code-drawer-open .eyebrow,body.code-drawer-open h1,body.code-drawer-open .lead,body.code-drawer-open .steps{transition:filter .24s ease,opacity .24s ease}
+        .drawer-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}.drawer-header h2{margin:0;font-size:1.15rem}.drawer-header p{margin:3px 0 0;color:var(--muted);font-size:.84rem}.drawer-selector{margin-bottom:16px}.drawer-selector label{margin-bottom:6px;font-size:.82rem}.drawer-selector select{width:100%;padding:9px 36px 9px 11px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--text);font:inherit;font-size:.9rem}.close-code{flex:none;width:36px;height:36px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--text);font-size:1.15rem;cursor:pointer}
         .code-actions{display:flex;justify-content:flex-end;margin-bottom:-1px}.copy-code{padding:7px 10px;border:1px solid var(--border);border-bottom:0;border-radius:7px 7px 0 0;background:var(--bg);color:var(--primary);font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
         pre{height:calc(100vh - 150px);min-height:240px;margin:0;padding:18px;border:1px solid var(--border);border-radius:8px 0 8px 8px;background:#0f172a;color:#e2e8f0;font:13px/1.65 "Cascadia Code","Courier New",monospace;white-space:pre;overflow-wrap:normal;overflow:auto}
         .code-drawer pre code{display:block;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;white-space:pre;overflow-wrap:normal;text-shadow:none}
@@ -97,11 +99,22 @@
         <p class="note"><a href="token_example.php">Criar token, pagar com token ou cancelar token</a></p>
     </section>
 </main>
+<div class="code-backdrop" id="code-backdrop" aria-hidden="true"></div>
 <button class="code-trigger" id="code-trigger" type="button" aria-controls="code-drawer" aria-expanded="false" aria-label="Abrir código do exemplo"><span aria-hidden="true">‹</span></button>
 <aside class="code-drawer" id="code-drawer" aria-labelledby="code-title" aria-hidden="true">
     <div class="drawer-header">
         <div><h2 id="code-title">Código da compra</h2><p id="code-file">purchase_example.php</p></div>
         <button class="close-code" id="close-code" type="button" aria-label="Fechar painel">×</button>
+    </div>
+    <div class="drawer-selector">
+        <label for="code-example-select">Exemplo de código</label>
+        <select id="code-example-select">
+            <option value="purchase">Compra</option>
+            <option value="service">Serviço</option>
+            <option value="recharge">Recarga</option>
+            <option value="refund">Estorno</option>
+            <option value="token">Token</option>
+        </select>
     </div>
     <div class="code-actions"><button class="copy-code" id="copy-code" type="button">Copiar código</button></div>
     <pre><code id="code-content" class="language-php"></code></pre>
@@ -114,12 +127,13 @@
 <script>
     const tabs=[...document.querySelectorAll('[role="tab"]')];
     const drawer=document.getElementById('code-drawer');
+    const backdrop=document.getElementById('code-backdrop');
     const trigger=document.getElementById('code-trigger');
     const codeTitle=document.getElementById('code-title');
     const codeFile=document.getElementById('code-file');
     const codeContent=document.getElementById('code-content');
     const copyCode=document.getElementById('copy-code');
-    const testCard=document.querySelector('.card');
+    const codeExampleSelect=document.getElementById('code-example-select');
 
     const examples={
         purchase:{title:'Código da compra',file:'purchase_example.php',code:`$vinti4 = new Vinti4Net($posId, $authCode, $endpoint);
@@ -181,16 +195,17 @@ $form = $client->createPaymentForm($callback);`}
     };
 
     function setCode(operation){const example=examples[operation]||examples.purchase;codeTitle.textContent=example.title;codeFile.textContent=example.file;codeContent.textContent=example.code;if(window.Prism)window.Prism.highlightElement(codeContent)}
-    function setDrawer(open){drawer.classList.toggle('open',open);document.body.classList.toggle('code-drawer-open',open);testCard.style.left=open&&window.matchMedia('(min-width:1200px)').matches?'-300px':'';drawer.setAttribute('aria-hidden',String(!open));trigger.setAttribute('aria-expanded',String(open))}
-    window.addEventListener('resize',()=>{if(!window.matchMedia('(min-width:1200px)').matches)testCard.style.left='';else if(drawer.classList.contains('open'))testCard.style.left='-300px'})
-    function activate(tab){tabs.forEach(item=>{const active=item===tab;item.setAttribute('aria-selected',String(active));item.tabIndex=active?0:-1;document.getElementById(item.getAttribute('aria-controls')).hidden=!active});setCode(tab.dataset.operation)}
+    function setDrawer(open){drawer.classList.toggle('open',open);backdrop.classList.toggle('open',open);backdrop.style.pointerEvents=open?'auto':'none';backdrop.setAttribute('aria-hidden',String(!open));drawer.setAttribute('aria-hidden',String(!open));trigger.setAttribute('aria-expanded',String(open))}
+    function activate(tab){tabs.forEach(item=>{const active=item===tab;item.setAttribute('aria-selected',String(active));item.tabIndex=active?0:-1;document.getElementById(item.getAttribute('aria-controls')).hidden=!active});setCode(tab.dataset.operation);codeExampleSelect.value=tab.dataset.operation}
 
     trigger.addEventListener('click',()=>setDrawer(!drawer.classList.contains('open')));
     document.getElementById('close-code').addEventListener('click',()=>setDrawer(false));
+    backdrop.addEventListener('click',()=>setDrawer(false));
+    codeExampleSelect.addEventListener('change',()=>{const operation=codeExampleSelect.value;const tab=document.querySelector(`[data-operation="${operation}"]`);if(tab)activate(tab)});
     copyCode.addEventListener('click',async()=>{await navigator.clipboard.writeText(codeContent.textContent);copyCode.textContent='Copiado';setTimeout(()=>copyCode.textContent='Copiar código',1400)});
     document.addEventListener('keydown',event=>{if(event.key==='Escape')setDrawer(false)});
     tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>activate(tab));tab.addEventListener('keydown',event=>{const delta=event.key==='ArrowRight'?1:event.key==='ArrowLeft'?-1:0;if(!delta)return;event.preventDefault();const next=tabs[(index+delta+tabs.length)%tabs.length];activate(next);next.focus()})});
-    setCode('purchase');
+    setCode('purchase');codeExampleSelect.value='purchase';
 </script>
 </body>
 </html>
