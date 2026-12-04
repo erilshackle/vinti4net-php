@@ -7,24 +7,14 @@ PHP 8.1+ e o namespace `Erilshk\Sisp`.
 
 ### Tokenização
 
-- A API Composer passa a preparar adesão de token (código `5`), compra com
+- A API passa a preparar adesão de token (código `5`), compra com
   token (`6`), serviço (`2`), recarga (`3`) e cancelamento (`7`, montante zero)
   através dos métodos `prepareToken*()` de `Vinti4Net`.
-- O processador `Core\Token` usa fingerprints v1 independentes dos pagamentos
-  tradicionais. Os callbacks assinados A/B/C são validados e expõem token,
+- Os callbacks assinados A/B/C são validados e retornam token,
   descrição e limites do enrollment através de `Vinti4Response`.
 - Os métodos de serviço, recarga e compra tokenizados recebem `$token` como
   primeiro argumento. O construtor e os métodos já publicados mantêm as suas
-  assinaturas. A integração `dist/vinti4net-standalone.php` disponibiliza as
-  mesmas operações tokenizadas com respostas em arrays e sem Composer.
-- A implementação redundante `SispVinti4Net` foi removida. O arquivo sem
-  Composer passou a chamar-se `dist/vinti4net-standalone.php`; mantém as
-  conversões de moedas e países e ganha suporte a tokenização. O caminho antigo
-  `dist/standalone.php` permanece como include de compatibilidade.
-- Os endpoints padrão são enrollment, pagamento e cancelamento em
-  `https://mc.vinti4net.cv/BizMPIOnUsSisp`. O argumento `endpoint` já existente
-  em `Vinti4Net` também substitui o URL completo usado na tokenização, sem
-  novos argumentos nem setters.
+  assinaturas. 
 - Callbacks HTTP em `localhost`, `127.0.0.1` e `::1` são aceites para
   desenvolvimento local; a SISP pode exigir HTTPS acessível para o retorno
   real. O enrollment recolhe os dados do cartão e o OTP na página da SISP.
