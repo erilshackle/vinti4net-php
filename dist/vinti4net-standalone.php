@@ -10,6 +10,7 @@ declare(strict_types=1);
  * rendering is intentionally not included.
  *
  * This is a community integration and not an official SISP SDK.
+ * @author erilshk erilandocarvalho@gmail.com
  * @file
  */
 
