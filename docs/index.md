@@ -54,7 +54,7 @@ features:
 PHP **8.1+** e credenciais POS fornecidas pela SISP.
 
 ```bash
-composer require erilshk/vinti4net:^2.4
+composer require erilshk/vinti4net:^2.5
 ```
 
 ## Da sua aplicação à Vinti4

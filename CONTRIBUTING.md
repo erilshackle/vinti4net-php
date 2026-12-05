@@ -39,7 +39,7 @@ git checkout -b nome-da-sua-branch
 
 ### 3. Código e Padrões
 
-* PHP 8.0+ compatível
+* PHP 8.1+ compatível
 * PSR-12 coding standard
 * Testes unitários sempre que possível
 * Mensagens de commit claras e concisas
@@ -51,18 +51,18 @@ git checkout -b nome-da-sua-branch
 
 ### 4. Testes
 
-* Todos os testes estão em `tests/Unit/`
-* Execute os testes antes de submeter PRs:
+* Os testes estão em `tests/Unit/` e `tests/Integration/`.
+* Execute a validação completa antes de submeter PRs:
 
 ```bash
 composer install
-composer test
+composer check
 ```
 
-* Cobertura de testes é bem-vinda. Use:
+* Cobertura opcional:
 
 ```bash
-composer test-coverage # opcional
+composer test-coverage
 ```
 
 ---

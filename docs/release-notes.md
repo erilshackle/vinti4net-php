@@ -3,21 +3,42 @@
 Mudanças de comportamento e novas APIs das versões recentes. A linha v2 usa
 PHP 8.1+ e o namespace `Erilshk\Sisp`.
 
-## 2.5.0 — em desenvolvimento
+## 2.5.0 — 2026-12-05
+
+### Principais novidades
+
+Esta versão acrescenta tokenização ao SDK Composer e à distribuição standalone.
+Os métodos `prepareToken*()` permitem iniciar adesão, compras e cancelamentos,
+mas continuam a exigir que a aplicação guarde o pedido e valide o callback.
 
 ### Tokenização
 
-- A API passa a preparar adesão de token (código `5`), compra com
-  token (`6`), serviço (`2`), recarga (`3`) e cancelamento (`7`, montante zero)
-  através dos métodos `prepareToken*()` de `Vinti4Net`.
-- Os callbacks assinados A/B/C são validados e retornam token,
-  descrição e limites do enrollment através de `Vinti4Response`.
-- Os métodos de serviço, recarga e compra tokenizados recebem `$token` como
-  primeiro argumento. O construtor e os métodos já publicados mantêm as suas
-  assinaturas. 
-- Callbacks HTTP em `localhost`, `127.0.0.1` e `::1` são aceites para
-  desenvolvimento local; a SISP pode exigir HTTPS acessível para o retorno
-  real. O enrollment recolhe os dados do cartão e o OTP na página da SISP.
+- **Adesão:** `prepareTokenRequest()` prepara o código `5`. O montante mínimo
+  autoriza pagamentos futuros e não é debitado durante o enrollment.
+- **Pagamentos:** `prepareTokenPurchase()`, `prepareTokenServicePayment()` e
+  `prepareTokenRecharge()` usam códigos `6`, `2` e `3`; o token é recebido
+  como primeiro argumento nos métodos de compra tokenizada.
+- **Cancelamento:** `prepareTokenCancellation()` usa o código `7` e fixa o
+  montante em zero.
+- **Callbacks:** os tipos assinados A, B e C são validados pelo fingerprint v1
+  de tokenização e devolvem token, descrição, limites e dados da operação.
+- **Standalone:** `dist/vinti4net-standalone.php` oferece as mesmas operações
+  sem Composer, com resultados em arrays em vez de `Vinti4Response`.
+
+Os construtores e os métodos já publicados não mudaram de assinatura. Em
+particular, `preparePurchase()`, `prepareServicePayment()`, `prepareRecharge()`
+e `prepareRefund()` continuam disponíveis como antes.
+
+### Ambiente e segurança
+
+Callbacks HTTP em `localhost`, `127.0.0.1` e `::1` são aceites para testes
+locais. Em produção, a SISP pode exigir HTTPS publicamente acessível e cookies
+adequados para retornar entre domínios. Os dados do cartão e o OTP são recolhidos
+na página da SISP, não pelo SDK.
+
+Use sempre o código da operação, a referência e a sessão guardados no servidor
+para validar o retorno. Não confie em dados tokenizados enviados pelo browser
+para autorizar uma compra ou armazenar um token.
 
 ### Referências e billing
 

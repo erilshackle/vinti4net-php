@@ -2,11 +2,11 @@
 
 All notable changes to this project are documented in this file.
 
-## [Unreleased] — target 2.5.0
+## [2.5.0] - 2026-12-05
 
 ### Added
 
-- Target release 2.5.0: new token payment methods accept the token as their first argument. Existing constructor and released payment/refund signatures remain unchanged.
+- New token payment methods accept the token as their first argument. Existing constructor and released payment/refund signatures remain unchanged.
 
 - The existing Vinti4Net constructor endpoint argument now also overrides token URLs, without signature changes or configuration setters. Merchant references and sessions now require only non-empty values; `generateMerchantRef()` remains available and generates 15 characters.
 
@@ -17,7 +17,7 @@ All notable changes to this project are documented in this file.
 - Documentation for the Composer tokenization API, local callback limits, endpoint behavior, expected callback operation and token persistence.
 
 - Convert all 249 assigned ISO 3166-1 alpha-2 country codes to three-digit numeric strings in billing and shipping addresses, preserving existing numeric and unmapped values.
-- Tokenization operations and callback validation in `dist/vinti4net-standalone.php`, with a compatibility include at the old `dist/standalone.php` path.
+- Tokenization operations and callback validation in `dist/vinti4net-standalone.php`.
 - Remove the redundant low-level `SispVinti4Net` implementation and its dedicated tests.
 
 ## [2.4.0] - 2026-10-04
@@ -28,7 +28,7 @@ All notable changes to this project are documented in this file.
 
 - `Currency` string constants and `Currency::toNumeric()` for ISO 4217 name-to-code conversion.
 - `Entity` integer constants for service payments and recharges, with `Entity::all()` listing names and codes and filtering by category.
-- A Composer-free integration in `dist/standalone.php` for PHP 8.1+.
+- A Composer-free integration in `dist/vinti4net-standalone.php` for PHP 8.1+.
 - Regression tests for signed errors, unsigned cancellations, injected cancellation flags, currency conversion, entities and receipt rendering.
 
 ### Fixed

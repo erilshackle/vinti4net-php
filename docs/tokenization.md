@@ -47,7 +47,7 @@ preparada: crie um formulário separado para cada operação.
 
 ## Uso sem Composer
 
-O arquivo [vinti4net-standalone.php](../dist/vinti4net-standalone.php) inclui
+O arquivo [vinti4net-standalone.php](https://github.com/erilshackle/vinti4net-php/raw/refs/heads/main/dist/vinti4net-standalone.php) inclui
 as mesmas operações de token sem dependência do Composer. A API usa a classe
 global `Vinti4Net` e devolve arrays em vez de `Vinti4Response`:
 

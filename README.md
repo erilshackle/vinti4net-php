@@ -13,7 +13,7 @@ SDK PHP comunitário para integração com a **Rede Vinti4 / SISP**, em Cabo Ver
 ## Instalação
 
 ```bash
-composer require erilshk/vinti4net:^2.4
+composer require erilshk/vinti4net:^2.5
 ```
 
 Requer PHP 8.1 ou superior.
@@ -203,9 +203,9 @@ Antes de confirmar o pagamento, verifique:
 
 O redirecionamento do navegador, por si só, não confirma o pagamento.
 
-## Tokenização (API Composer, v2.5.0 em desenvolvimento)
+## Tokenização (API Composer, v2.5.0)
 
-> Esta funcionalidade está em desenvolvimento e ainda não está incluída na versão estável indicada na instalação.
+> Esta funcionalidade está disponível a partir da versão 2.5.0.
 
 A tokenização permite guardar um token associado ao cliente para utilizar em pagamentos futuros. O cliente faz a adesão na página da SISP; a sua aplicação recebe o token no retorno dessa operação.
 

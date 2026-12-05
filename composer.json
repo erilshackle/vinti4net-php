@@ -1,7 +1,7 @@
 {
     "name": "erilshk/vinti4net",
     "homepage": "https://erilshackle.github.io/vinti4net-php/",
-    "description": "SDK PHP de integração com a RedeVinti4 (SISP, Cabo Verde) para pagamentos online completo e seguro. Compra 3DS, Pagamento de Serviço, Recargas, Reembolsos e Recibos",
+    "description": "SDK PHP para integrações com RedeVinti4/SISP em Cabo Verde: compras 3DS, serviços, recargas, reembolsos, recibos e tokenização.",
     "keywords": [
         "vinti4net",
         "sisp",
@@ -33,6 +33,11 @@
             "Tests\\": "tests/"
         }
     },
+    "support": {
+        "docs": "https://erilshackle.github.io/vinti4net-php/",
+        "issues": "https://github.com/erilshackle/vinti4net-php/issues",
+        "source": "https://github.com/erilshackle/vinti4net-php"
+    },
     "authors": [
         {
             "name": "Eril Shackle",
@@ -47,6 +52,7 @@
             "@analyse"
         ],
         "test": "phpunit --colors=always",
+        "test-coverage": "phpunit --coverage-text",
         "analyse": "phpstan analyse",
         "run-example": "php -S localhost:8000 -t examples"
     },
