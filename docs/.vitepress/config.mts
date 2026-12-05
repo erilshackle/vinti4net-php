@@ -13,7 +13,8 @@ export default defineConfig({
     nav: [
       { text: 'Guia', link: '/quickstart' },
       { text: 'API', link: '/api' },
-      { text: 'Notas de versão', link: '/release-notes' }
+      { text: 'Notas de versão', link: '/release-notes' },
+      { text: 'Changelog da API', link: '/api-changelog' }
     ],
     sidebar: [
       { text: 'Início', link: '/' },
@@ -39,6 +40,7 @@ export default defineConfig({
       { text: 'Segurança', link: '/security' },
       { text: 'Perguntas frequentes', link: '/faq' },
       { text: 'Notas de versão', link: '/release-notes' },
+      { text: 'Changelog da API', link: '/api-changelog' },
       { text: 'Sobre', link: '/about' }
     ],
     socialLinks: [{ icon: 'github', link: 'https://github.com/erilshackle/vinti4net-php' }],

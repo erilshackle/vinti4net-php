@@ -54,6 +54,7 @@
         "test": "phpunit --colors=always",
         "test-coverage": "phpunit --coverage-text",
         "analyse": "phpstan analyse",
+        "api:changelog": "php scripts/generate-api-changelog.php",
         "run-example": "php -S localhost:8000 -t examples"
     },
     "minimum-stability": "stable",

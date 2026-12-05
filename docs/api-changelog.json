@@ -1,0 +1,1673 @@
+{
+    "generated_from_tags": [
+        "1.0.0",
+        "1.1.0",
+        "1.1.1",
+        "2.0.0",
+        "2.1.0",
+        "2.2.0",
+        "2.2.1",
+        "2.3.1",
+        "2.3.2",
+        "2.4.0",
+        "2.5.0"
+    ],
+    "versions": {
+        "1.0.0": {
+            "Erilshk\\Vinti4Net\\Billing": {
+                "kind": "class",
+                "methods": {
+                    "make()": ":self",
+                    "create(array $data)": ":array",
+                    "fill(array $data)": ":self",
+                    "email(string $v)": ":self",
+                    "country(string $v)": ":self",
+                    "city(string $v)": ":self",
+                    "address(string $v)": ":self",
+                    "address2(string $v)": ":self",
+                    "address3(string $v)": ":self",
+                    "postalCode(string $v)": ":self",
+                    "state(string $v)": ":self",
+                    "shipCountry(string $v)": ":self",
+                    "shipCity(string $v)": ":self",
+                    "shipAddress(string $v)": ":self",
+                    "shipPostalCode(string $v)": ":self",
+                    "shipState(string $v)": ":self",
+                    "addrMatch(bool $v)": ":self",
+                    "mobilePhone(string $cc, string $subscriber)": ":self",
+                    "workPhone(string $cc, string $subscriber)": ":self",
+                    "acctID(string $v)": ":self",
+                    "acctInfo(array $info)": ":self",
+                    "suspicious(bool $v = true)": ":self",
+                    "toArray()": ":array",
+                    "fromUser(array $user)": ":self"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Vinti4Net\\Core\\Payment": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Vinti4Net\\Core\\Refund": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Vinti4Net\\Core\\Sisp": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array",
+                    "__construct(string $posID, string $posAuthCode, ?string $endpoint = null)": "",
+                    "processResponse(array $postData)": ":array"
+                },
+                "properties": [],
+                "constants": {
+                    "DEFAULT_BASE_URL": true,
+                    "TRANSACTION_TYPE_PURCHASE": true,
+                    "TRANSACTION_TYPE_SERVICE": true,
+                    "TRANSACTION_TYPE_RECHARGE": true,
+                    "TRANSACTION_TYPE_REFUND": true,
+                    "CURRENCY_CVE": true,
+                    "SUCCESS_MESSAGE_TYPES": true
+                }
+            },
+            "Erilshk\\Vinti4Net\\Traits\\ReceiptRenderer": {
+                "kind": "trait",
+                "methods": {
+                    "generateReceiptHtml(?string $companyName = null, bool $simple = false)": ":string"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Vinti4Net\\Vinti4Net": {
+                "kind": "class",
+                "methods": {
+                    "__construct(string $posID, string $posAuthCode, ?string $endpoint = null)": "",
+                    "setRequestParams(array $params)": ":self",
+                    "preparePurchasePayment(float|string $amount, array $billing, string $currency = 'CVE')": ":static",
+                    "prepareServicePayment(float|string $amount, int $entity, string $number)": ":static",
+                    "prepareRechargePayment(float|string $amount, int $entity, string $number)": ":static",
+                    "prepareRefundPayment(float|string $amount, string $merchantRef, string $merchantSession, string $transactionID, string $clearingPeriod)": ":static",
+                    "createPaymentForm(string $responseUrl, ?string $merchantRef = null)": ":string",
+                    "processResponse(array $postData)": ":Vinti4Response",
+                    "getRequest()": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Vinti4Net\\Vinti4Response": {
+                "kind": "class",
+                "methods": {
+                    "__construct(string $status, string $message, bool $success, array $data = [], array $dcc = [], array $debug = [], ?string $detail = null)": "",
+                    "fromProcessorResult(array $result)": ":self",
+                    "success(string $message = 'Transação válida.', array $data = [], array $dcc = [])": ":self",
+                    "error(string $message, ?string $detail = null, array $data = [])": ":self",
+                    "cancelled(string $message = 'Utilizador cancelou a transação.', array $data = [])": ":self",
+                    "invalidFingerprint(array $debug = [], array $data = [])": ":self",
+                    "toArray()": ":array",
+                    "toJson()": ":string",
+                    "isSuccess()": ":bool",
+                    "isCancelled()": ":bool",
+                    "hasInvalidFingerprint()": ":bool",
+                    "getTransactionId()": ":?string",
+                    "getMerchantRef()": ":?string",
+                    "getAmount()": ":?float",
+                    "getCurrency()": ":?string"
+                },
+                "properties": {
+                    "status": true,
+                    "message": true,
+                    "success": true,
+                    "data": true,
+                    "dcc": true,
+                    "debug": true,
+                    "detail": true
+                },
+                "constants": []
+            }
+        },
+        "1.1.0": {
+            "Erilshk\\Vinti4Net\\Billing": {
+                "kind": "class",
+                "methods": {
+                    "make()": ":self",
+                    "create(array $data)": ":array",
+                    "fill(array $data)": ":self",
+                    "email(string $v)": ":self",
+                    "country(string $v)": ":self",
+                    "city(string $v)": ":self",
+                    "address(string $v)": ":self",
+                    "address2(string $v)": ":self",
+                    "address3(string $v)": ":self",
+                    "postalCode(string $v)": ":self",
+                    "state(string $v)": ":self",
+                    "shipCountry(string $v)": ":self",
+                    "shipCity(string $v)": ":self",
+                    "shipAddress(string $v)": ":self",
+                    "shipPostalCode(string $v)": ":self",
+                    "shipState(string $v)": ":self",
+                    "addrMatch(bool $v)": ":self",
+                    "mobilePhone(string $cc, string $subscriber)": ":self",
+                    "workPhone(string $cc, string $subscriber)": ":self",
+                    "acctID(string $v)": ":self",
+                    "acctInfo(array $info)": ":self",
+                    "suspicious(bool $v = true)": ":self",
+                    "toArray()": ":array",
+                    "fromUser(array $user)": ":self"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Vinti4Net\\Core\\Payment": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Vinti4Net\\Core\\Refund": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Vinti4Net\\Core\\Sisp": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array",
+                    "__construct(string $posID, string $posAuthCode, ?string $endpoint = null)": "",
+                    "processResponse(array $postData)": ":array"
+                },
+                "properties": [],
+                "constants": {
+                    "DEFAULT_BASE_URL": true,
+                    "TRANSACTION_TYPE_PURCHASE": true,
+                    "TRANSACTION_TYPE_SERVICE": true,
+                    "TRANSACTION_TYPE_RECHARGE": true,
+                    "TRANSACTION_TYPE_REFUND": true,
+                    "CURRENCY_CVE": true,
+                    "SUCCESS_MESSAGE_TYPES": true
+                }
+            },
+            "Erilshk\\Vinti4Net\\Traits\\ReceiptRenderer": {
+                "kind": "trait",
+                "methods": {
+                    "generateReceiptHtml(?string $companyName = null, bool $simple = false)": ":string"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Vinti4Net\\Vinti4Net": {
+                "kind": "class",
+                "methods": {
+                    "__construct(string $posID, string $posAuthCode, ?string $endpoint = null)": "",
+                    "setRequestParams(array $params)": ":self",
+                    "preparePurchasePayment(float|string $amount, array $billing, string $currency = 'CVE')": ":static",
+                    "prepareServicePayment(float|string $amount, int $entity, string $number)": ":static",
+                    "prepareRechargePayment(float|string $amount, int $entity, string $number)": ":static",
+                    "prepareRefundPayment(float|string $amount, string $merchantRef, string $merchantSession, string $transactionID, string $clearingPeriod)": ":static",
+                    "createPaymentForm(string $responseUrl, ?string $merchantRef = null)": ":string",
+                    "processResponse(array $postData)": ":Vinti4Response",
+                    "getRequest()": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Vinti4Net\\Vinti4Response": {
+                "kind": "class",
+                "methods": {
+                    "__construct(string $status, string $message, bool $success, array $data = [], array $dcc = [], array $debug = [], ?string $detail = null)": "",
+                    "fromProcessorResult(array $result)": ":self",
+                    "success(string $message = 'Transação válida.', array $data = [], array $dcc = [])": ":self",
+                    "error(string $message, ?string $detail = null, array $data = [])": ":self",
+                    "cancelled(string $message = 'Utilizador cancelou a transação.', array $data = [])": ":self",
+                    "invalidFingerprint(array $debug = [], array $data = [])": ":self",
+                    "toArray()": ":array",
+                    "toJson()": ":string",
+                    "isSuccess()": ":bool",
+                    "isCancelled()": ":bool",
+                    "hasInvalidFingerprint()": ":bool",
+                    "getTransactionId()": ":?string",
+                    "getMerchantRef()": ":?string",
+                    "getAmount()": ":?float",
+                    "getCurrency()": ":?string"
+                },
+                "properties": {
+                    "status": true,
+                    "message": true,
+                    "success": true,
+                    "data": true,
+                    "dcc": true,
+                    "debug": true,
+                    "detail": true
+                },
+                "constants": []
+            }
+        },
+        "1.1.1": {
+            "Erilshk\\Vinti4Net\\Billing": {
+                "kind": "class",
+                "methods": {
+                    "make()": ":self",
+                    "create(array $data)": ":array",
+                    "fill(array $data)": ":self",
+                    "email(string $v)": ":self",
+                    "country(string $v)": ":self",
+                    "city(string $v)": ":self",
+                    "address(string $v)": ":self",
+                    "address2(string $v)": ":self",
+                    "address3(string $v)": ":self",
+                    "postalCode(string $v)": ":self",
+                    "state(string $v)": ":self",
+                    "shipCountry(string $v)": ":self",
+                    "shipCity(string $v)": ":self",
+                    "shipAddress(string $v)": ":self",
+                    "shipPostalCode(string $v)": ":self",
+                    "shipState(string $v)": ":self",
+                    "addrMatch(bool $v)": ":self",
+                    "mobilePhone(string $cc, string $subscriber)": ":self",
+                    "workPhone(string $cc, string $subscriber)": ":self",
+                    "acctID(string $v)": ":self",
+                    "acctInfo(array $info)": ":self",
+                    "suspicious(bool $v = true)": ":self",
+                    "toArray()": ":array",
+                    "fromUser(array $user)": ":self"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Vinti4Net\\Core\\Payment": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Vinti4Net\\Core\\Refund": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Vinti4Net\\Core\\Sisp": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array",
+                    "__construct(string $posID, string $posAuthCode, ?string $endpoint = null)": "",
+                    "processResponse(array $postData)": ":array"
+                },
+                "properties": [],
+                "constants": {
+                    "DEFAULT_BASE_URL": true,
+                    "TRANSACTION_TYPE_PURCHASE": true,
+                    "TRANSACTION_TYPE_SERVICE": true,
+                    "TRANSACTION_TYPE_RECHARGE": true,
+                    "TRANSACTION_TYPE_REFUND": true,
+                    "CURRENCY_CVE": true,
+                    "SUCCESS_MESSAGE_TYPES": true
+                }
+            },
+            "Erilshk\\Vinti4Net\\Traits\\ReceiptRenderer": {
+                "kind": "trait",
+                "methods": {
+                    "generateReceiptHtml(?string $companyName = null, bool $simple = false)": ":string"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Vinti4Net\\Vinti4Net": {
+                "kind": "class",
+                "methods": {
+                    "__construct(string $posID, string $posAuthCode, ?string $endpoint = null)": "",
+                    "setRequestParams(array $params)": ":self",
+                    "preparePurchasePayment(float|string $amount, array $billing, string $currency = 'CVE')": ":static",
+                    "prepareServicePayment(float|string $amount, int $entity, string $number)": ":static",
+                    "prepareRechargePayment(float|string $amount, int $entity, string $number)": ":static",
+                    "prepareRefundPayment(float|string $amount, string $merchantRef, string $merchantSession, string $transactionID, string $clearingPeriod)": ":static",
+                    "createPaymentForm(string $responseUrl, ?string $merchantRef = null)": ":string",
+                    "processResponse(array $postData)": ":Vinti4Response",
+                    "getRequest()": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Vinti4Net\\Vinti4Response": {
+                "kind": "class",
+                "methods": {
+                    "__construct(string $status, string $message, bool $success, array $data = [], array $dcc = [], array $debug = [], ?string $detail = null)": "",
+                    "fromProcessorResult(array $result)": ":self",
+                    "success(string $message = 'Transação válida.', array $data = [], array $dcc = [])": ":self",
+                    "error(string $message, ?string $detail = null, array $data = [])": ":self",
+                    "cancelled(string $message = 'Utilizador cancelou a transação.', array $data = [])": ":self",
+                    "invalidFingerprint(array $debug = [], array $data = [])": ":self",
+                    "toArray()": ":array",
+                    "toJson()": ":string",
+                    "isSuccess()": ":bool",
+                    "isCancelled()": ":bool",
+                    "hasInvalidFingerprint()": ":bool",
+                    "getTransactionId()": ":?string",
+                    "getMerchantRef()": ":?string",
+                    "getAmount()": ":?float",
+                    "getCurrency()": ":?string"
+                },
+                "properties": {
+                    "status": true,
+                    "message": true,
+                    "success": true,
+                    "data": true,
+                    "dcc": true,
+                    "debug": true,
+                    "detail": true
+                },
+                "constants": []
+            }
+        },
+        "2.0.0": {
+            "Erilshk\\Sisp\\Billing": {
+                "kind": "class",
+                "methods": {
+                    "make()": ":self",
+                    "create(array $data)": ":array",
+                    "fill(array $data)": ":self",
+                    "email(string $v)": ":self",
+                    "country(string $v)": ":self",
+                    "city(string $v)": ":self",
+                    "address(string $v)": ":self",
+                    "address2(string $v)": ":self",
+                    "address3(string $v)": ":self",
+                    "postalCode(string $v)": ":self",
+                    "state(string $v)": ":self",
+                    "shipCountry(string $v)": ":self",
+                    "shipCity(string $v)": ":self",
+                    "shipAddress(string $v)": ":self",
+                    "shipPostalCode(string $v)": ":self",
+                    "shipState(string $v)": ":self",
+                    "addrMatch(bool $v)": ":self",
+                    "mobilePhone(string $cc, string $subscriber)": ":self",
+                    "workPhone(string $cc, string $subscriber)": ":self",
+                    "acctID(string $v)": ":self",
+                    "acctInfo(array $info)": ":self",
+                    "suspicious(bool $v = true)": ":self",
+                    "toArray()": ":array",
+                    "fromUser(array $user)": ":self"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Core\\Payment": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Core\\Refund": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Core\\Sisp": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array",
+                    "__construct(string $posID, string $posAuthCode, ?string $endpoint = null)": "",
+                    "processResponse(array $postData)": ":array"
+                },
+                "properties": [],
+                "constants": {
+                    "DEFAULT_BASE_URL": true,
+                    "TRANSACTION_TYPE_PURCHASE": true,
+                    "TRANSACTION_TYPE_SERVICE": true,
+                    "TRANSACTION_TYPE_RECHARGE": true,
+                    "TRANSACTION_TYPE_REFUND": true,
+                    "CURRENCY_CVE": true,
+                    "SUCCESS_MESSAGE_TYPES": true
+                }
+            },
+            "Erilshk\\Sisp\\Traits\\ReceiptRenderer": {
+                "kind": "trait",
+                "methods": {
+                    "generateReceiptHtml(?string $companyName = null, bool $text = false)": ":string"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Vinti4Net": {
+                "kind": "class",
+                "methods": {
+                    "__construct(string $posID, string $posAuthCode, ?string $endpoint = null)": "",
+                    "setRequestParams(array $params)": ":self",
+                    "setMerchant(string $reference, ?string $session = null)": "",
+                    "preparePurchase(float|string $amount, array|Billing $billing, string $currency = 'CVE')": ":static",
+                    "prepareServicePayment(float|string $amount, int $entity, string $number)": ":static",
+                    "prepareRecharge(float|string $amount, int $entity, string $number)": ":static",
+                    "prepareRefund(float|string $amount, string $transactionID, string $clearingPeriod)": ":static",
+                    "createPaymentForm(string $responseUrl, string $lang = 'pt')": ":string",
+                    "processResponse(array $postData)": ":Vinti4Response",
+                    "getRequest()": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Vinti4Response": {
+                "kind": "class",
+                "methods": {
+                    "__construct(string $status, string $message, bool $success, array $data = [], array $dcc = [], array $debug = [], ?string $detail = null)": "",
+                    "fromProcessorResult(array $result)": ":self",
+                    "success(string $message = 'Transação válida.', array $data = [], array $dcc = [])": ":self",
+                    "error(string $message, ?string $detail = null, array $data = [])": ":self",
+                    "cancelled(string $message = 'Utilizador cancelou a transação.', array $data = [])": ":self",
+                    "invalidFingerprint(array $debug = [], array $data = [])": ":self",
+                    "toArray()": ":array",
+                    "toJson()": ":string",
+                    "isSuccess()": ":bool",
+                    "isCancelled()": ":bool",
+                    "hasInvalidFingerprint()": ":bool",
+                    "getTransactionId()": ":?string",
+                    "getClearingPeriod()": ":?string",
+                    "getMerchantRef()": ":?string",
+                    "getAmount()": ":?float",
+                    "getCurrency()": ":?string",
+                    "GetAdditionalErrorMessage()": ""
+                },
+                "properties": {
+                    "status": true,
+                    "message": true,
+                    "success": true,
+                    "data": true,
+                    "dcc": true,
+                    "debug": true,
+                    "detail": true
+                },
+                "constants": []
+            }
+        },
+        "2.1.0": {
+            "Erilshk\\Sisp\\Billing": {
+                "kind": "class",
+                "methods": {
+                    "make()": ":self",
+                    "create(array $data)": ":array",
+                    "fill(array $data)": ":self",
+                    "email(string $v)": ":self",
+                    "country(string $v)": ":self",
+                    "city(string $v)": ":self",
+                    "address(string $v)": ":self",
+                    "address2(string $v)": ":self",
+                    "address3(string $v)": ":self",
+                    "postalCode(string $v)": ":self",
+                    "state(string $v)": ":self",
+                    "shipCountry(string $v)": ":self",
+                    "shipCity(string $v)": ":self",
+                    "shipAddress(string $v)": ":self",
+                    "shipPostalCode(string $v)": ":self",
+                    "shipState(string $v)": ":self",
+                    "addrMatch(bool $v)": ":self",
+                    "mobilePhone(string $cc, string $subscriber)": ":self",
+                    "workPhone(string $cc, string $subscriber)": ":self",
+                    "acctID(string $v)": ":self",
+                    "acctInfo(array $info)": ":self",
+                    "suspicious(bool $v = true)": ":self",
+                    "toArray()": ":array",
+                    "fromUser(array $user)": ":self"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Core\\Payment": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Core\\Refund": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Core\\Sisp": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array",
+                    "__construct(string $posID, string $posAuthCode, ?string $endpoint = null)": "",
+                    "processResponse(array $postData)": ":array"
+                },
+                "properties": [],
+                "constants": {
+                    "DEFAULT_BASE_URL": true,
+                    "TRANSACTION_TYPE_PURCHASE": true,
+                    "TRANSACTION_TYPE_SERVICE": true,
+                    "TRANSACTION_TYPE_RECHARGE": true,
+                    "TRANSACTION_TYPE_REFUND": true,
+                    "CURRENCY_CVE": true,
+                    "SUCCESS_MESSAGE_TYPES": true
+                }
+            },
+            "Erilshk\\Sisp\\Traits\\ReceiptRenderer": {
+                "kind": "trait",
+                "methods": {
+                    "generateReceiptHtml(?string $companyName = null, bool $styled = true)": ":string",
+                    "generateReceiptText(?string $companyName = null)": ":string"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Vinti4Net": {
+                "kind": "class",
+                "methods": {
+                    "__construct(string $posID, string $posAuthCode, ?string $endpoint = null)": "",
+                    "setRequestParams(array $params)": ":self",
+                    "setMerchant(string $reference, ?string $session = null)": "",
+                    "preparePurchase(float|string $amount, array|Billing $billing, string $currency = 'CVE')": ":static",
+                    "prepareServicePayment(float|string $amount, int $entity, string $number)": ":static",
+                    "prepareRecharge(float|string $amount, int $entity, string $number)": ":static",
+                    "prepareRefund(float|string $amount, string $transactionID, string $clearingPeriod)": ":static",
+                    "createPaymentForm(string $responseUrl, string $lang = 'pt')": ":string",
+                    "processResponse(array $postData)": ":Vinti4Response",
+                    "getRequest()": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Vinti4Response": {
+                "kind": "class",
+                "methods": {
+                    "__construct(string $status, string $message, bool $success, array $data = [], array $dcc = [], array $debug = [], ?string $detail = null)": "",
+                    "fromProcessorResult(array $result)": ":self",
+                    "success(string $message = 'Transação válida.', array $data = [], array $dcc = [])": ":self",
+                    "error(string $message, ?string $detail = null, array $data = [])": ":self",
+                    "cancelled(string $message = 'Utilizador cancelou a transação.', array $data = [])": ":self",
+                    "invalidFingerprint(array $debug = [], array $data = [])": ":self",
+                    "toArray()": ":array",
+                    "toJson()": ":string",
+                    "isSuccess()": ":bool",
+                    "isCancelled()": ":bool",
+                    "hasInvalidFingerprint()": ":bool",
+                    "getTransactionId()": ":?string",
+                    "getClearingPeriod()": ":?string",
+                    "getMerchantRef()": ":?string",
+                    "getAmount()": ":?float",
+                    "getCurrency()": ":?string",
+                    "GetAdditionalErrorMessage()": ""
+                },
+                "properties": {
+                    "status": true,
+                    "message": true,
+                    "success": true,
+                    "data": true,
+                    "dcc": true,
+                    "debug": true,
+                    "detail": true
+                },
+                "constants": []
+            }
+        },
+        "2.2.0": {
+            "Erilshk\\Sisp\\Billing": {
+                "kind": "class",
+                "methods": {
+                    "make()": ":self",
+                    "from(array $data)": ":self",
+                    "create(array $data)": ":array",
+                    "fill(array $data)": ":self",
+                    "email(string $value)": ":self",
+                    "country(string $value)": ":self",
+                    "city(string $value)": ":self",
+                    "address(string $value)": ":self",
+                    "address2(string $value)": ":self",
+                    "address3(string $value)": ":self",
+                    "postalCode(string $value)": ":self",
+                    "state(string $value)": ":self",
+                    "shipCountry(string $value)": ":self",
+                    "shipCity(string $value)": ":self",
+                    "shipAddress(string $value)": ":self",
+                    "shipPostalCode(string $value)": ":self",
+                    "shipState(string $value)": ":self",
+                    "addressMatchesShipping(bool $matches = true)": ":self",
+                    "addrMatch(bool $value)": ":self",
+                    "mobilePhone(string $cc, string $subscriber)": ":self",
+                    "workPhone(string $cc, string $subscriber)": ":self",
+                    "accountId(string $value)": ":self",
+                    "acctID(string $value)": ":self",
+                    "accountInfo(array $info)": ":self",
+                    "acctInfo(array $info)": ":self",
+                    "suspicious(bool $suspicious = true)": ":self",
+                    "toArray()": ":array",
+                    "fromUser(array $user)": ":self"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Core\\Payment": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Core\\Refund": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Core\\Sisp": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array",
+                    "__construct(string $posID, string $posAuthCode, ?string $endpoint = null)": "",
+                    "processResponse(array $postData)": ":array"
+                },
+                "properties": [],
+                "constants": {
+                    "DEFAULT_BASE_URL": true,
+                    "TRANSACTION_TYPE_PURCHASE": true,
+                    "TRANSACTION_TYPE_SERVICE": true,
+                    "TRANSACTION_TYPE_RECHARGE": true,
+                    "TRANSACTION_TYPE_REFUND": true,
+                    "CURRENCY_CVE": true,
+                    "SUCCESS_MESSAGE_TYPES": true
+                }
+            },
+            "Erilshk\\Sisp\\Exceptions\\Vinti4Exception": {
+                "kind": "class",
+                "methods": [],
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Receipt\\Receipt": {
+                "kind": "class",
+                "methods": {
+                    "__construct(Vinti4Response $response)": "",
+                    "render(?string $template = null, array $data = [])": ":string",
+                    "renderDcc(array $data = [])": ":string",
+                    "renderText(array $data = [])": ":string"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Vinti4Net": {
+                "kind": "class",
+                "methods": {
+                    "__construct(string $posID, string $posAuthCode, ?string $endpoint = null)": "",
+                    "setRequestParams(array $params)": ":self",
+                    "setMerchant(string $reference, ?string $session = null)": ":self",
+                    "preparePurchase(float|string $amount, array|Billing $billing, string $currency = 'CVE')": ":static",
+                    "prepareServicePayment(float|string $amount, int $entity, string $number)": ":static",
+                    "prepareRecharge(float|string $amount, int $entity, string $number)": ":static",
+                    "prepareRefund(float|string $amount, string $transactionID, string $clearingPeriod)": ":static",
+                    "createPaymentForm(string $responseUrl, string $lang = 'pt')": ":string",
+                    "processResponse(array $postData)": ":Vinti4Response",
+                    "getRequest()": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Vinti4Response": {
+                "kind": "class",
+                "methods": {
+                    "__construct(string $status, string $message, bool $success, array $data = [], array $dcc = [], array $debug = [], ?string $detail = null)": "",
+                    "fromProcessorResult(array $result)": ":self",
+                    "success(string $message = 'Transação válida.', array $data = [], array $dcc = [])": ":self",
+                    "error(string $message, ?string $detail = null, array $data = [])": ":self",
+                    "cancelled(string $message = 'Utilizador cancelou a transação.', array $data = [])": ":self",
+                    "invalidFingerprint(array $debug = [], array $data = [])": ":self",
+                    "toArray()": ":array",
+                    "toJson()": ":string",
+                    "isSuccess()": ":bool",
+                    "isCancelled()": ":bool",
+                    "hasInvalidFingerprint()": ":bool",
+                    "hasFailed()": ":bool",
+                    "getTransactionId()": ":?string",
+                    "getClearingPeriod()": ":?string",
+                    "getMerchantRef()": ":?string",
+                    "getAmount()": ":?float",
+                    "getCurrency()": ":?string",
+                    "getAdditionalErrorMessage()": ":string",
+                    "renderReceipt(?string $template = null, array $data = [])": ":string",
+                    "renderDccReceipt(array $data = [])": ":string",
+                    "generateReceiptHtml(?string $companyName = null, bool $styled = true)": ":string",
+                    "generateReceiptText(?string $companyName = null)": ":string"
+                },
+                "properties": {
+                    "status": true,
+                    "message": true,
+                    "success": true,
+                    "data": true,
+                    "dcc": true,
+                    "debug": true,
+                    "detail": true
+                },
+                "constants": {
+                    "SUCCESS": true,
+                    "ERROR": true,
+                    "CANCELLED": true,
+                    "INVALID_FINGERPRINT": true
+                }
+            }
+        },
+        "2.2.1": {
+            "Erilshk\\Sisp\\Billing": {
+                "kind": "class",
+                "methods": {
+                    "make()": ":self",
+                    "from(array $data)": ":self",
+                    "create(array $data)": ":array",
+                    "fill(array $data)": ":self",
+                    "email(string $value)": ":self",
+                    "country(string $value)": ":self",
+                    "city(string $value)": ":self",
+                    "address(string $value)": ":self",
+                    "address2(string $value)": ":self",
+                    "address3(string $value)": ":self",
+                    "postalCode(string $value)": ":self",
+                    "state(string $value)": ":self",
+                    "shipCountry(string $value)": ":self",
+                    "shipCity(string $value)": ":self",
+                    "shipAddress(string $value)": ":self",
+                    "shipPostalCode(string $value)": ":self",
+                    "shipState(string $value)": ":self",
+                    "addressMatchesShipping(bool $matches = true)": ":self",
+                    "addrMatch(bool $value)": ":self",
+                    "mobilePhone(string $cc, string $subscriber)": ":self",
+                    "workPhone(string $cc, string $subscriber)": ":self",
+                    "accountId(string $value)": ":self",
+                    "acctID(string $value)": ":self",
+                    "accountInfo(array $info)": ":self",
+                    "acctInfo(array $info)": ":self",
+                    "suspicious(bool $suspicious = true)": ":self",
+                    "toArray()": ":array",
+                    "fromUser(array $user)": ":self"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Core\\Payment": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Core\\Refund": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Core\\Sisp": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array",
+                    "__construct(string $posID, string $posAuthCode, ?string $endpoint = null)": "",
+                    "processResponse(array $postData)": ":array"
+                },
+                "properties": [],
+                "constants": {
+                    "DEFAULT_BASE_URL": true,
+                    "TRANSACTION_TYPE_PURCHASE": true,
+                    "TRANSACTION_TYPE_SERVICE": true,
+                    "TRANSACTION_TYPE_RECHARGE": true,
+                    "TRANSACTION_TYPE_REFUND": true,
+                    "CURRENCY_CVE": true,
+                    "SUCCESS_MESSAGE_TYPES": true
+                }
+            },
+            "Erilshk\\Sisp\\Exceptions\\Vinti4Exception": {
+                "kind": "class",
+                "methods": [],
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Receipt\\Receipt": {
+                "kind": "class",
+                "methods": {
+                    "__construct(Vinti4Response $response)": "",
+                    "render(?string $template = null, array $data = [])": ":string",
+                    "renderDcc(array $data = [])": ":string",
+                    "renderText(array $data = [])": ":string"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Vinti4Net": {
+                "kind": "class",
+                "methods": {
+                    "__construct(string $posID, string $posAuthCode, ?string $endpoint = null)": "",
+                    "setRequestParams(array $params)": ":self",
+                    "setMerchant(string $reference, ?string $session = null)": ":self",
+                    "preparePurchase(float|string $amount, array|Billing $billing, string $currency = 'CVE')": ":static",
+                    "prepareServicePayment(float|string $amount, int $entity, string $number)": ":static",
+                    "prepareRecharge(float|string $amount, int $entity, string $number)": ":static",
+                    "prepareRefund(float|string $amount, string $transactionID, string $clearingPeriod)": ":static",
+                    "createPaymentForm(string $responseUrl, string $lang = 'pt')": ":string",
+                    "processResponse(array $postData)": ":Vinti4Response",
+                    "getRequest()": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Vinti4Response": {
+                "kind": "class",
+                "methods": {
+                    "__construct(string $status, string $message, bool $success, array $data = [], array $dcc = [], array $debug = [], ?string $detail = null)": "",
+                    "fromProcessorResult(array $result)": ":self",
+                    "success(string $message = 'Transação válida.', array $data = [], array $dcc = [])": ":self",
+                    "error(string $message, ?string $detail = null, array $data = [])": ":self",
+                    "cancelled(string $message = 'Utilizador cancelou a transação.', array $data = [])": ":self",
+                    "invalidFingerprint(array $debug = [], array $data = [])": ":self",
+                    "toArray()": ":array",
+                    "toJson()": ":string",
+                    "isSuccess()": ":bool",
+                    "isCancelled()": ":bool",
+                    "hasInvalidFingerprint()": ":bool",
+                    "hasFailed()": ":bool",
+                    "getTransactionId()": ":?string",
+                    "getClearingPeriod()": ":?string",
+                    "getMerchantRef()": ":?string",
+                    "getAmount()": ":?float",
+                    "getCurrency()": ":?string",
+                    "getAdditionalErrorMessage()": ":string",
+                    "renderReceipt(?string $template = null, array $data = [])": ":string",
+                    "renderDccReceipt(array $data = [])": ":string",
+                    "generateReceiptHtml(?string $companyName = null, bool $styled = true)": ":string",
+                    "generateReceiptText(?string $companyName = null)": ":string"
+                },
+                "properties": {
+                    "status": true,
+                    "message": true,
+                    "success": true,
+                    "data": true,
+                    "dcc": true,
+                    "debug": true,
+                    "detail": true
+                },
+                "constants": {
+                    "SUCCESS": true,
+                    "ERROR": true,
+                    "CANCELLED": true,
+                    "INVALID_FINGERPRINT": true
+                }
+            }
+        },
+        "2.3.1": {
+            "Erilshk\\Sisp\\Billing": {
+                "kind": "class",
+                "methods": {
+                    "make()": ":self",
+                    "without3DS()": ":array",
+                    "from(array $data)": ":self",
+                    "create(array $data)": ":array",
+                    "fill(array $data)": ":self",
+                    "email(string $value)": ":self",
+                    "country(string $value)": ":self",
+                    "city(string $value)": ":self",
+                    "address(string $value)": ":self",
+                    "address2(string $value)": ":self",
+                    "address3(string $value)": ":self",
+                    "postalCode(string $value)": ":self",
+                    "state(string $value)": ":self",
+                    "shipCountry(string $value)": ":self",
+                    "shipCity(string $value)": ":self",
+                    "shipAddress(string $value)": ":self",
+                    "shipPostalCode(string $value)": ":self",
+                    "shipState(string $value)": ":self",
+                    "addressMatchesShipping(bool $matches = true)": ":self",
+                    "addrMatch(bool $value)": ":self",
+                    "mobilePhone(string $cc, string $subscriber)": ":self",
+                    "workPhone(string $cc, string $subscriber)": ":self",
+                    "accountId(string $value)": ":self",
+                    "acctID(string $value)": ":self",
+                    "accountInfo(array $info)": ":self",
+                    "acctInfo(array $info)": ":self",
+                    "suspicious(bool $suspicious = true)": ":self",
+                    "toArray()": ":array",
+                    "fromUser(array $user)": ":self"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Core\\Payment": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Core\\Refund": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Core\\Sisp": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array",
+                    "__construct(string $posID, string $posAuthCode, ?string $endpoint = null)": "",
+                    "processResponse(array $postData)": ":array",
+                    "generateReference(bool $random = false)": ":string",
+                    "generateSession()": ":string"
+                },
+                "properties": [],
+                "constants": {
+                    "DEFAULT_BASE_URL": true,
+                    "DEFAULT_3DS_SERVER_URL": true,
+                    "TRANSACTION_TYPE_PURCHASE": true,
+                    "TRANSACTION_TYPE_SERVICE": true,
+                    "TRANSACTION_TYPE_RECHARGE": true,
+                    "TRANSACTION_TYPE_REFUND": true,
+                    "CURRENCY_CVE": true,
+                    "SUCCESS_MESSAGE_TYPES": true
+                }
+            },
+            "Erilshk\\Sisp\\Exceptions\\Vinti4Exception": {
+                "kind": "class",
+                "methods": [],
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Receipt\\Receipt": {
+                "kind": "class",
+                "methods": {
+                    "__construct(Vinti4Response $response)": "",
+                    "render(?string $template = null, array $data = [])": ":string",
+                    "renderDcc(array $data = [])": ":string",
+                    "renderRefund(int|string $amount, ?string $originalTransactionId = null, array $data = [])": ":string",
+                    "renderText(array $data = [])": ":string"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Vinti4Net": {
+                "kind": "class",
+                "methods": {
+                    "__construct(string $posID, string $posAuthCode, ?string $endpoint = null)": "",
+                    "setRequestParams(array $params)": ":self",
+                    "generateMerchantRef(bool $random = false)": ":string",
+                    "setMerchant(string $reference, ?string $session = null)": ":self",
+                    "preparePurchase(float|string $amount, array|Billing $billing, string $currency = 'CVE')": ":static",
+                    "prepareServicePayment(float|string $amount, int $entity, string $number)": ":static",
+                    "prepareRecharge(float|string $amount, int $entity, string $number)": ":static",
+                    "prepareRefund(float|string $amount, string $transactionID, string $clearingPeriod)": ":static",
+                    "createPaymentForm(string $responseUrl, string $lang = 'pt')": ":string",
+                    "processResponse(array $postData)": ":Vinti4Response",
+                    "getRequest()": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Vinti4Response": {
+                "kind": "class",
+                "methods": {
+                    "__construct(string $status, string $message, bool $success, array $data = [], array $dcc = [], array $debug = [], ?string $detail = null, ?string $operation = null)": "",
+                    "fromProcessorResult(array $result, ?string $operation = null)": ":self",
+                    "success(string $message = 'Transação válida.', array $data = [], array $dcc = [])": ":self",
+                    "error(string $message, ?string $detail = null, array $data = [])": ":self",
+                    "cancelled(string $message = 'Utilizador cancelou a transação.', array $data = [])": ":self",
+                    "invalidFingerprint(array $debug = [], array $data = [])": ":self",
+                    "toArray()": ":array",
+                    "toJson()": ":string",
+                    "isSuccess()": ":bool",
+                    "isCancelled()": ":bool",
+                    "hasInvalidFingerprint()": ":bool",
+                    "hasFailed()": ":bool",
+                    "getTransactionId()": ":?string",
+                    "getClearingPeriod()": ":?string",
+                    "getMerchantRef()": ":?string",
+                    "getAmount()": ":?float",
+                    "getCurrency()": ":?string",
+                    "isDccEnabled()": ":bool",
+                    "getAdditionalErrorMessage()": ":string",
+                    "renderReceipt(?string $template = null, array $data = [])": ":string",
+                    "renderDccReceipt(array $data = [])": ":string",
+                    "renderRefundReceipt(int|string $amount, ?string $originalTransactionId = null, array $data = [])": ":string",
+                    "generateReceiptHtml(?string $companyName = null, bool $styled = true)": ":string",
+                    "generateReceiptText(?string $companyName = null)": ":string",
+                    "getMaskedPan()": ":?string"
+                },
+                "properties": {
+                    "status": true,
+                    "message": true,
+                    "success": true,
+                    "data": true,
+                    "dcc": true,
+                    "debug": true,
+                    "detail": true,
+                    "operation": true
+                },
+                "constants": {
+                    "SUCCESS": true,
+                    "ERROR": true,
+                    "CANCELLED": true,
+                    "INVALID_FINGERPRINT": true
+                }
+            }
+        },
+        "2.3.2": {
+            "Erilshk\\Sisp\\Billing": {
+                "kind": "class",
+                "methods": {
+                    "make()": ":self",
+                    "without3DS()": ":array",
+                    "from(array $data)": ":self",
+                    "create(array $data)": ":array",
+                    "fill(array $data)": ":self",
+                    "email(string $value)": ":self",
+                    "country(string $value)": ":self",
+                    "city(string $value)": ":self",
+                    "address(string $value)": ":self",
+                    "address2(string $value)": ":self",
+                    "address3(string $value)": ":self",
+                    "postalCode(string $value)": ":self",
+                    "state(string $value)": ":self",
+                    "shipCountry(string $value)": ":self",
+                    "shipCity(string $value)": ":self",
+                    "shipAddress(string $value)": ":self",
+                    "shipPostalCode(string $value)": ":self",
+                    "shipState(string $value)": ":self",
+                    "addressMatchesShipping(bool $matches = true)": ":self",
+                    "addrMatch(bool $value)": ":self",
+                    "mobilePhone(string $cc, string $subscriber)": ":self",
+                    "workPhone(string $cc, string $subscriber)": ":self",
+                    "accountId(string $value)": ":self",
+                    "acctID(string $value)": ":self",
+                    "accountInfo(array $info)": ":self",
+                    "acctInfo(array $info)": ":self",
+                    "suspicious(bool $suspicious = true)": ":self",
+                    "toArray()": ":array",
+                    "fromUser(array $user)": ":self"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Core\\Payment": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Core\\Refund": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Core\\Sisp": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array",
+                    "__construct(string $posID, string $posAuthCode, ?string $endpoint = null)": "",
+                    "processResponse(array $postData)": ":array",
+                    "generateReference(bool $random = false)": ":string",
+                    "generateSession()": ":string"
+                },
+                "properties": [],
+                "constants": {
+                    "DEFAULT_BASE_URL": true,
+                    "DEFAULT_3DS_SERVER_URL": true,
+                    "TRANSACTION_TYPE_PURCHASE": true,
+                    "TRANSACTION_TYPE_SERVICE": true,
+                    "TRANSACTION_TYPE_RECHARGE": true,
+                    "TRANSACTION_TYPE_REFUND": true,
+                    "CURRENCY_CVE": true,
+                    "SUCCESS_MESSAGE_TYPES": true
+                }
+            },
+            "Erilshk\\Sisp\\Exceptions\\Vinti4Exception": {
+                "kind": "class",
+                "methods": [],
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Receipt\\Receipt": {
+                "kind": "class",
+                "methods": {
+                    "__construct(Vinti4Response $response)": "",
+                    "render(?string $template = null, array $data = [])": ":string",
+                    "renderDcc(array $data = [])": ":string",
+                    "renderRefund(int|string $amount, ?string $originalTransactionId = null, array $data = [])": ":string",
+                    "renderText(array $data = [])": ":string"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Vinti4Net": {
+                "kind": "class",
+                "methods": {
+                    "__construct(string $posID, string $posAuthCode, ?string $endpoint = null)": "",
+                    "setRequestParams(array $params)": ":self",
+                    "generateMerchantRef(bool $random = false)": ":string",
+                    "setMerchant(string $reference, ?string $session = null)": ":self",
+                    "preparePurchase(float|string $amount, array|Billing $billing, string $currency = 'CVE')": ":static",
+                    "prepareServicePayment(float|string $amount, int $entity, string $number)": ":static",
+                    "prepareRecharge(float|string $amount, int $entity, string $number)": ":static",
+                    "prepareRefund(float|string $amount, string $transactionID, string $clearingPeriod)": ":static",
+                    "createPaymentForm(string $responseUrl, string $lang = 'pt')": ":string",
+                    "processResponse(array $postData)": ":Vinti4Response",
+                    "getRequest()": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Vinti4Response": {
+                "kind": "class",
+                "methods": {
+                    "__construct(string $status, string $message, bool $success, array $data = [], array $dcc = [], array $debug = [], ?string $detail = null, ?string $operation = null)": "",
+                    "fromProcessorResult(array $result, ?string $operation = null)": ":self",
+                    "success(string $message = 'Transação válida.', array $data = [], array $dcc = [])": ":self",
+                    "error(string $message, ?string $detail = null, array $data = [])": ":self",
+                    "cancelled(string $message = 'Utilizador cancelou a transação.', array $data = [])": ":self",
+                    "invalidFingerprint(array $debug = [], array $data = [])": ":self",
+                    "toArray()": ":array",
+                    "toJson()": ":string",
+                    "isSuccess()": ":bool",
+                    "isCancelled()": ":bool",
+                    "hasInvalidFingerprint()": ":bool",
+                    "hasFailed()": ":bool",
+                    "getTransactionId()": ":?string",
+                    "getClearingPeriod()": ":?string",
+                    "getMerchantRef()": ":?string",
+                    "getAmount()": ":?float",
+                    "getCurrency()": ":?string",
+                    "isDccEnabled()": ":bool",
+                    "getAdditionalErrorMessage()": ":string",
+                    "renderReceipt(?string $template = null, array $data = [])": ":string",
+                    "renderDccReceipt(array $data = [])": ":string",
+                    "renderRefundReceipt(int|string $amount, ?string $originalTransactionId = null, array $data = [])": ":string",
+                    "generateReceiptHtml(?string $companyName = null, bool $styled = true)": ":string",
+                    "generateReceiptText(?string $companyName = null)": ":string",
+                    "getMaskedPan()": ":?string"
+                },
+                "properties": {
+                    "status": true,
+                    "message": true,
+                    "success": true,
+                    "data": true,
+                    "dcc": true,
+                    "debug": true,
+                    "detail": true,
+                    "operation": true
+                },
+                "constants": {
+                    "SUCCESS": true,
+                    "ERROR": true,
+                    "CANCELLED": true,
+                    "INVALID_FINGERPRINT": true
+                }
+            }
+        },
+        "2.4.0": {
+            "Erilshk\\Sisp\\Billing": {
+                "kind": "class",
+                "methods": {
+                    "make()": ":self",
+                    "from(array $data)": ":self",
+                    "create(array $data)": ":array",
+                    "fill(array $data)": ":self",
+                    "email(string $value)": ":self",
+                    "country(string $value)": ":self",
+                    "city(string $value)": ":self",
+                    "address(string $value)": ":self",
+                    "address2(string $value)": ":self",
+                    "address3(string $value)": ":self",
+                    "postalCode(string $value)": ":self",
+                    "state(string $value)": ":self",
+                    "shipCountry(string $value)": ":self",
+                    "shipCity(string $value)": ":self",
+                    "shipAddress(string $value)": ":self",
+                    "shipPostalCode(string $value)": ":self",
+                    "shipState(string $value)": ":self",
+                    "addressMatchesShipping(bool|string $matches = true)": ":self",
+                    "addrMatch(bool|string $value)": ":self",
+                    "mobilePhone(string $cc, string $subscriber)": ":self",
+                    "workPhone(string $cc, string $subscriber)": ":self",
+                    "accountId(string $value)": ":self",
+                    "acctID(string $value)": ":self",
+                    "accountInfo(array $info)": ":self",
+                    "account(string $id, ?string $createdAt = null, ?string $changedAt = null, ?string $passwordChangedAt = null, ?string $ageIndicator = null, ?string $passwordChangeIndicator = null, bool $suspicious = false)": ":self",
+                    "acctInfo(array $info)": ":self",
+                    "suspicious(bool $suspicious = true)": ":self",
+                    "toArray()": ":array",
+                    "fromUser(array $user)": ":self"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Core\\Payment": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Core\\Refund": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Core\\Sisp": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array",
+                    "__construct(string $posID, string $posAuthCode, ?string $endpoint = null)": "",
+                    "processResponse(array $postData)": ":array",
+                    "generateReference(bool $random = false)": ":string",
+                    "generateSession()": ":string"
+                },
+                "properties": [],
+                "constants": {
+                    "DEFAULT_BASE_URL": true,
+                    "DEFAULT_3DS_SERVER_URL": true,
+                    "TRANSACTION_TYPE_PURCHASE": true,
+                    "TRANSACTION_TYPE_SERVICE": true,
+                    "TRANSACTION_TYPE_RECHARGE": true,
+                    "TRANSACTION_TYPE_REFUND": true,
+                    "CURRENCY_CVE": true,
+                    "SUCCESS_MESSAGE_TYPES": true
+                }
+            },
+            "Erilshk\\Sisp\\Currency": {
+                "kind": "class",
+                "methods": {
+                    "toNumeric(string $currency)": ":string"
+                },
+                "properties": [],
+                "constants": {
+                    "CVE": true,
+                    "USD": true,
+                    "EUR": true,
+                    "BRL": true,
+                    "GBP": true,
+                    "JPY": true
+                }
+            },
+            "Erilshk\\Sisp\\Entity": {
+                "kind": "class",
+                "methods": {
+                    "all(?string $category = null)": ":array"
+                },
+                "properties": [],
+                "constants": {
+                    "RECHARGE_ALOU": true,
+                    "RECHARGE_UNITEL": true,
+                    "RECHARGE_ALOU_ETU": true,
+                    "RECHARGE_ALOU_CLUB": true,
+                    "RECHARGE_ELECTRA_SOUTH": true,
+                    "RECHARGE_ELECTRA_NORTH": true,
+                    "SERVICE_ALOU_LANDLINE": true,
+                    "SERVICE_ALOU_MOBILE": true,
+                    "SERVICE_ALOU_MULTIMEDIA": true,
+                    "SERVICE_GARANTIA": true,
+                    "SERVICE_IMPAR": true,
+                    "SERVICE_UNITEL_TMAIS": true,
+                    "SERVICE_AGUAS_SANTIAGO": true,
+                    "SERVICE_AGUAS_SANTO_ANTAO": true,
+                    "SERVICE_AGUAS_SAO_NICOLAU": true,
+                    "SERVICE_AGUAS_ENERGIA_BOA_VISTA": true,
+                    "SERVICE_AGUAS_ENERGIA_MAIO": true,
+                    "SERVICE_AGUA_BRAVA": true,
+                    "SERVICE_SOL_ATLANTICO": true,
+                    "SERVICE_ELECTRA": true,
+                    "SERVICE_EDEC": true
+                }
+            },
+            "Erilshk\\Sisp\\Exceptions\\Vinti4Exception": {
+                "kind": "class",
+                "methods": [],
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Receipt\\Receipt": {
+                "kind": "class",
+                "methods": {
+                    "__construct(Vinti4Response $response)": "",
+                    "render(?string $template = null, array $data = [])": ":string",
+                    "renderDcc(array $data = [])": ":string",
+                    "renderRefund(int|string $amount, ?string $originalTransactionId = null, array $data = [])": ":string",
+                    "renderText(array $data = [])": ":string"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Vinti4Net": {
+                "kind": "class",
+                "methods": {
+                    "__construct(string $posID, string $posAuthCode, ?string $endpoint = null)": "",
+                    "setRequestParams(array $params)": ":self",
+                    "generateMerchantRef(bool $random = false)": ":string",
+                    "setMerchant(string $reference, ?string $session = null)": ":self",
+                    "preparePurchase(float|string $amount, array|Billing $billing, string $currency = Currency::CVE)": ":static",
+                    "prepareServicePayment(float|string $amount, int $entity, string $number)": ":static",
+                    "prepareRecharge(float|string $amount, int $entity, string $number)": ":static",
+                    "prepareRefund(float|string $amount, string $transactionID, string $clearingPeriod)": ":static",
+                    "createPaymentForm(string $responseUrl, string $lang = 'pt')": ":string",
+                    "processResponse(array $postData)": ":Vinti4Response",
+                    "getRequest()": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Vinti4Response": {
+                "kind": "class",
+                "methods": {
+                    "__construct(string $status, string $message, bool $success, array $data = [], array $dcc = [], array $debug = [], ?string $detail = null, ?string $operation = null)": "",
+                    "fromProcessorResult(array $result, ?string $operation = null)": ":self",
+                    "success(string $message = 'Transação válida.', array $data = [], array $dcc = [])": ":self",
+                    "error(string $message, ?string $detail = null, array $data = [])": ":self",
+                    "cancelled(string $message = 'Utilizador cancelou a transação.', array $data = [])": ":self",
+                    "invalidFingerprint(array $debug = [], array $data = [])": ":self",
+                    "toArray()": ":array",
+                    "toJson()": ":string",
+                    "isSuccess()": ":bool",
+                    "isCancelled()": ":bool",
+                    "hasInvalidFingerprint()": ":bool",
+                    "hasFailed()": ":bool",
+                    "getTransactionId()": ":?string",
+                    "getClearingPeriod()": ":?string",
+                    "getMerchantRef()": ":?string",
+                    "getAmount()": ":?float",
+                    "getCurrency()": ":?string",
+                    "isDccEnabled()": ":bool",
+                    "getAdditionalErrorMessage()": ":string",
+                    "renderReceipt(?string $template = null, array $data = [])": ":string",
+                    "renderDccReceipt(array $data = [])": ":string",
+                    "renderRefundReceipt(int|string $amount, ?string $originalTransactionId = null, array $data = [])": ":string",
+                    "generateReceiptHtml(?string $companyName = null, bool $styled = true)": ":string",
+                    "generateReceiptText(?string $companyName = null)": ":string",
+                    "getMaskedPan()": ":?string"
+                },
+                "properties": {
+                    "status": true,
+                    "message": true,
+                    "success": true,
+                    "data": true,
+                    "dcc": true,
+                    "debug": true,
+                    "detail": true,
+                    "operation": true
+                },
+                "constants": {
+                    "SUCCESS": true,
+                    "ERROR": true,
+                    "CANCELLED": true,
+                    "INVALID_FINGERPRINT": true
+                }
+            }
+        },
+        "2.5.0": {
+            "Erilshk\\Sisp\\Billing": {
+                "kind": "class",
+                "methods": {
+                    "make()": ":self",
+                    "from(array $data)": ":self",
+                    "create(array $data)": ":array",
+                    "fill(array $data)": ":self",
+                    "email(string $value)": ":self",
+                    "country(string $value)": ":self",
+                    "city(string $value)": ":self",
+                    "address(string $value)": ":self",
+                    "address2(string $value)": ":self",
+                    "address3(string $value)": ":self",
+                    "postalCode(string $value)": ":self",
+                    "state(string $value)": ":self",
+                    "shipCountry(string $value)": ":self",
+                    "shipCity(string $value)": ":self",
+                    "shipAddress(string $value)": ":self",
+                    "shipPostalCode(string $value)": ":self",
+                    "shipState(string $value)": ":self",
+                    "addressMatchesShipping(bool|string $matches = true)": ":self",
+                    "addrMatch(bool|string $value)": ":self",
+                    "mobilePhone(string $cc, string $subscriber)": ":self",
+                    "workPhone(string $cc, string $subscriber)": ":self",
+                    "accountId(string $value)": ":self",
+                    "acctID(string $value)": ":self",
+                    "accountInfo(array $info)": ":self",
+                    "account(string $id, ?string $createdAt = null, ?string $changedAt = null, ?string $passwordChangedAt = null, ?string $ageIndicator = null, ?string $passwordChangeIndicator = null, bool $suspicious = false)": ":self",
+                    "acctInfo(array $info)": ":self",
+                    "suspicious(bool $suspicious = true)": ":self",
+                    "toArray()": ":array",
+                    "fromUser(array $user)": ":self"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Core\\Payment": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Core\\Refund": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Core\\Sisp": {
+                "kind": "class",
+                "methods": {
+                    "preparePayment(array $params)": ":array",
+                    "__construct(string $posID, string $posAuthCode, ?string $endpoint = null)": "",
+                    "processResponse(array $postData)": ":array",
+                    "generateReference(bool $random = false)": ":string",
+                    "generateSession()": ":string"
+                },
+                "properties": [],
+                "constants": {
+                    "DEFAULT_BASE_URL": true,
+                    "DEFAULT_3DS_SERVER_URL": true,
+                    "TRANSACTION_TYPE_PURCHASE": true,
+                    "TRANSACTION_TYPE_SERVICE": true,
+                    "TRANSACTION_TYPE_RECHARGE": true,
+                    "TRANSACTION_TYPE_REFUND": true,
+                    "CURRENCY_CVE": true,
+                    "SUCCESS_MESSAGE_TYPES": true
+                }
+            },
+            "Erilshk\\Sisp\\Core\\Token": {
+                "kind": "class",
+                "methods": {
+                    "__construct(string $posID, string $posAuthCode, ?string $endpoint = null, string $cancelMessageType = 'C')": "",
+                    "preparePayment(array $params)": ":array",
+                    "processResponse(array $postData, ?string $expectedCode = null)": ":array"
+                },
+                "properties": [],
+                "constants": {
+                    "ENROLLMENT": true,
+                    "PURCHASE": true,
+                    "CANCELLATION": true,
+                    "ENDPOINT_PATHS": true
+                }
+            },
+            "Erilshk\\Sisp\\Currency": {
+                "kind": "class",
+                "methods": {
+                    "toNumeric(string $currency)": ":string"
+                },
+                "properties": [],
+                "constants": {
+                    "CVE": true,
+                    "USD": true,
+                    "EUR": true,
+                    "BRL": true,
+                    "GBP": true,
+                    "JPY": true
+                }
+            },
+            "Erilshk\\Sisp\\Entity": {
+                "kind": "class",
+                "methods": {
+                    "all(?string $category = null)": ":array"
+                },
+                "properties": [],
+                "constants": {
+                    "RECHARGE_ALOU": true,
+                    "RECHARGE_UNITEL": true,
+                    "RECHARGE_ALOU_ETU": true,
+                    "RECHARGE_ALOU_CLUB": true,
+                    "RECHARGE_ELECTRA_SOUTH": true,
+                    "RECHARGE_ELECTRA_NORTH": true,
+                    "SERVICE_ALOU_LANDLINE": true,
+                    "SERVICE_ALOU_MOBILE": true,
+                    "SERVICE_ALOU_MULTIMEDIA": true,
+                    "SERVICE_GARANTIA": true,
+                    "SERVICE_IMPAR": true,
+                    "SERVICE_UNITEL_TMAIS": true,
+                    "SERVICE_AGUAS_SANTIAGO": true,
+                    "SERVICE_AGUAS_SANTO_ANTAO": true,
+                    "SERVICE_AGUAS_SAO_NICOLAU": true,
+                    "SERVICE_AGUAS_ENERGIA_BOA_VISTA": true,
+                    "SERVICE_AGUAS_ENERGIA_MAIO": true,
+                    "SERVICE_AGUA_BRAVA": true,
+                    "SERVICE_SOL_ATLANTICO": true,
+                    "SERVICE_ELECTRA": true,
+                    "SERVICE_EDEC": true
+                }
+            },
+            "Erilshk\\Sisp\\Exceptions\\Vinti4Exception": {
+                "kind": "class",
+                "methods": [],
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Receipt\\Receipt": {
+                "kind": "class",
+                "methods": {
+                    "__construct(Vinti4Response $response)": "",
+                    "render(?string $template = null, array $data = [])": ":string",
+                    "renderDcc(array $data = [])": ":string",
+                    "renderRefund(int|string $amount, ?string $originalTransactionId = null, array $data = [])": ":string",
+                    "renderText(array $data = [])": ":string"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Utils\\CountryCode": {
+                "kind": "class",
+                "methods": {
+                    "toNumeric(string $country)": ":string"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Vinti4Net": {
+                "kind": "class",
+                "methods": {
+                    "__construct(string $posID, string $posAuthCode, ?string $endpoint = null)": "",
+                    "setRequestParams(array $params)": ":self",
+                    "setMerchant(string $reference, ?string $session = null)": ":self",
+                    "generateMerchantRef(bool $random = false)": ":string",
+                    "preparePurchase(float|string $amount, array|Billing $billing, string $currency = Currency::CVE)": ":static",
+                    "prepareServicePayment(float|string $amount, int $entity, string $number)": ":static",
+                    "prepareRecharge(float|string $amount, int $entity, string $number)": ":static",
+                    "prepareRefund(float|string $amount, string $transactionID, string $clearingPeriod)": ":static",
+                    "prepareTokenRequest(float|string $minimumAmount)": ":static",
+                    "prepareTokenPurchase(string $token, float|string $amount)": ":static",
+                    "prepareTokenServicePayment(string $token, float|string $amount, int $entity, string $number)": ":static",
+                    "prepareTokenRecharge(string $token, float|string $amount, int $entity, string $number)": ":static",
+                    "prepareTokenCancellation(string $token)": ":static",
+                    "createPaymentForm(string $responseUrl, string $lang = 'pt')": ":string",
+                    "getRequest()": ":array",
+                    "processResponse(array $postData)": ":Vinti4Response",
+                    "processTokenResponse(array $postData, ?string $expectedCode = null)": ":Vinti4Response"
+                },
+                "properties": [],
+                "constants": []
+            },
+            "Erilshk\\Sisp\\Vinti4Response": {
+                "kind": "class",
+                "methods": {
+                    "__construct(string $status, string $message, bool $success, array $data = [], array $dcc = [], array $debug = [], ?string $detail = null, ?string $operation = null)": "",
+                    "fromProcessorResult(array $result, ?string $operation = null)": ":self",
+                    "success(string $message = 'Transação válida.', array $data = [], array $dcc = [])": ":self",
+                    "error(string $message, ?string $detail = null, array $data = [])": ":self",
+                    "cancelled(string $message = 'Utilizador cancelou a transação.', array $data = [])": ":self",
+                    "invalidFingerprint(array $debug = [], array $data = [])": ":self",
+                    "toArray()": ":array",
+                    "toJson()": ":string",
+                    "isSuccess()": ":bool",
+                    "isCancelled()": ":bool",
+                    "hasInvalidFingerprint()": ":bool",
+                    "hasFailed()": ":bool",
+                    "getTransactionId()": ":?string",
+                    "getToken()": ":?string",
+                    "getTokenDescription()": ":?string",
+                    "getTokenLimits()": ":array",
+                    "getClearingPeriod()": ":?string",
+                    "getMerchantRef()": ":?string",
+                    "getAmount()": ":?float",
+                    "getCurrency()": ":?string",
+                    "isDccEnabled()": ":bool",
+                    "getAdditionalErrorMessage()": ":string",
+                    "renderReceipt(?string $template = null, array $data = [])": ":string",
+                    "renderDccReceipt(array $data = [])": ":string",
+                    "renderRefundReceipt(int|string $amount, ?string $originalTransactionId = null, array $data = [])": ":string",
+                    "generateReceiptHtml(?string $companyName = null, bool $styled = true)": ":string",
+                    "generateReceiptText(?string $companyName = null)": ":string",
+                    "getMaskedPan()": ":?string"
+                },
+                "properties": {
+                    "status": true,
+                    "message": true,
+                    "success": true,
+                    "data": true,
+                    "dcc": true,
+                    "debug": true,
+                    "detail": true,
+                    "operation": true
+                },
+                "constants": {
+                    "SUCCESS": true,
+                    "ERROR": true,
+                    "CANCELLED": true,
+                    "INVALID_FINGERPRINT": true
+                }
+            }
+        }
+    }
+}
