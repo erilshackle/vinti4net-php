@@ -14,8 +14,8 @@
 composer require erilshk/vinti4net:^2.5.0
 ```
 
-O exemplo instala a versão estável 2.5.0, incluindo tokenização, callbacks
-assurados e integração standalone. Consulte as [notas de versão](release-notes.md).
+O exemplo instala a versão estável 2.5.0, incluindo tokenização e callbacks
+assinados. Consulte as [notas de versão](release-notes.md).
 
 Carregue o autoload:
 

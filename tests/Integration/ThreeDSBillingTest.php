@@ -9,8 +9,6 @@ use Erilshk\Sisp\Core\Payment;
 use Erilshk\Sisp\Exceptions\Vinti4Exception;
 use PHPUnit\Framework\TestCase;
 
-require_once __DIR__ . '/../../dist/vinti4net-standalone.php';
-
 final class ThreeDSBillingTest extends TestCase
 {
     private function payload(array $billing): array
@@ -28,12 +26,10 @@ final class ThreeDSBillingTest extends TestCase
         return ['email' => 'cliente@example.cv', 'city' => 'Praia', 'address' => 'Rua Principal'];
     }
 
-    public function testCompleteCountryMapAndStandaloneParity(): void
+    public function testCompleteCountryMap(): void
     {
         $mapping = (new \ReflectionClass(\Erilshk\Sisp\Utils\CountryCode::class))->getConstant('NUMERIC');
-        $standaloneMap = (new \ReflectionClass(\Vinti4Net::class))->getConstant('COUNTRY_CODES');
         self::assertCount(249, $mapping);
-        self::assertSame($mapping, $standaloneMap);
         foreach ($mapping as $alpha2 => $numeric) {
             self::assertMatchesRegularExpression('/^[A-Z]{2}$/', $alpha2);
             self::assertMatchesRegularExpression('/^[0-9]{3}$/', $numeric);
@@ -43,31 +39,19 @@ final class ThreeDSBillingTest extends TestCase
         $data = $this->payload($input);
         self::assertSame('076', $data['billAddrCountry']);
         self::assertSame('840', $data['shipAddrCountry']);
-        $html = (new \Vinti4Net('POS', 'AUTH'))->preparePurchase('1500', $input)
-            ->createPaymentForm('https://example.test/callback');
-        preg_match('/name="purchaseRequest" value="([^"]+)"/', $html, $match);
-        $data = json_decode(base64_decode(html_entity_decode($match[1])), true, 512, JSON_THROW_ON_ERROR);
-        self::assertSame('076', $data['billAddrCountry']);
-        self::assertSame('840', $data['shipAddrCountry']);
     }
 
-    public function testShippingAndDefaultsInBothIntegrations(): void
+    public function testShippingAndDefaults(): void
     {
         foreach ([true, 'y', 'Y'] as $matches) {
             $input = $this->minimal() + ['country' => 'CPV', 'addrMatch' => $matches, 'shipCity' => 'ignored'];
-            $lib = $this->payload($input);
-            $standalone = (new \Vinti4Net('POS', 'AUTH'))->preparePurchase('1500', $input)
-                ->createPaymentForm('https://example.test/callback');
-            preg_match('/name="purchaseRequest" value="([^"]+)"/', $standalone, $match);
-            $other = json_decode(base64_decode(html_entity_decode($match[1])), true, 512, JSON_THROW_ON_ERROR);
-            foreach ([$lib, $other] as $data) {
-                self::assertSame('CPV', $data['billAddrCountry']);
-                self::assertSame('0000', $data['billAddrPostCode']);
-                self::assertSame('0000', $data['shipAddrPostCode']);
-                self::assertSame('Praia', $data['shipAddrCity']);
-                self::assertSame('Rua Principal', $data['billAddrLine2']);
-                self::assertSame('Rua Principal', $data['shipAddrLine1']);
-            }
+            $data = $this->payload($input);
+            self::assertSame('CPV', $data['billAddrCountry']);
+            self::assertSame('0000', $data['billAddrPostCode']);
+            self::assertSame('0000', $data['shipAddrPostCode']);
+            self::assertSame('Praia', $data['shipAddrCity']);
+            self::assertSame('Rua Principal', $data['billAddrLine2']);
+            self::assertSame('Rua Principal', $data['shipAddrLine1']);
         }
     }
 

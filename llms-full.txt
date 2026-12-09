@@ -143,9 +143,8 @@ Antes de enviar cada operação, defina e guarde referências e sessão não vaz
 
 ## Tokenização
 
-A tokenização está disponível na API Composer 2.5.0 em desenvolvimento e no
-arquivo sem Composer `dist/vinti4net-standalone.php`. A versão estável publicada
-continua na linha 2.4.x. O guia prático, com exemplo de preparação e callback, está em
+A tokenização está disponível na API Composer desde a versão 2.5.0. O guia
+prático, com exemplo de preparação e callback, está em
 https://erilshackle.github.io/vinti4net-php/tokenization/ .
 
 Operações: enrollment (`prepareTokenRequest`, código `5`), compra

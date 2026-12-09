@@ -7,9 +7,9 @@ PHP 8.1+ e o namespace `Erilshk\Sisp`.
 
 ### Principais novidades
 
-Esta versão acrescenta tokenização ao SDK Composer e à distribuição standalone.
-Os métodos `prepareToken*()` permitem iniciar adesão, compras e cancelamentos,
-mas continuam a exigir que a aplicação guarde o pedido e valide o callback.
+Esta versão acrescenta tokenização ao SDK Composer. Os métodos `prepareToken*()`
+permitem iniciar adesão, compras e cancelamentos, mas continuam a exigir que a
+aplicação guarde o pedido e valide o callback.
 
 ### Tokenização
 
@@ -22,9 +22,6 @@ mas continuam a exigir que a aplicação guarde o pedido e valide o callback.
   montante em zero.
 - **Callbacks:** os tipos assinados A, B e C são validados pelo fingerprint v1
   de tokenização e devolvem token, descrição, limites e dados da operação.
-- **Standalone:** `dist/vinti4net-standalone.php` oferece as mesmas operações
-  sem Composer, com resultados em arrays em vez de `Vinti4Response`.
-
 Os construtores e os métodos já publicados não mudaram de assinatura. Em
 particular, `preparePurchase()`, `prepareServicePayment()`, `prepareRecharge()`
 e `prepareRefund()` continuam disponíveis como antes.

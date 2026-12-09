@@ -20,6 +20,7 @@ Thumbs.db
 
 # Testes
 /coverage/
+/dist/standalone-vinti4net.php
 # Documentação
 /node_modules/
 /docs/.vitepress/cache/

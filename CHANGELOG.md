@@ -17,7 +17,6 @@ All notable changes to this project are documented in this file.
 - Documentation for the Composer tokenization API, local callback limits, endpoint behavior, expected callback operation and token persistence.
 
 - Convert all 249 assigned ISO 3166-1 alpha-2 country codes to three-digit numeric strings in billing and shipping addresses, preserving existing numeric and unmapped values.
-- Tokenization operations and callback validation in `dist/vinti4net-standalone.php`.
 - Remove the redundant low-level `SispVinti4Net` implementation and its dedicated tests.
 
 ## [2.4.0] - 2026-10-04
@@ -28,7 +27,6 @@ All notable changes to this project are documented in this file.
 
 - `Currency` string constants and `Currency::toNumeric()` for ISO 4217 name-to-code conversion.
 - `Entity` integer constants for service payments and recharges, with `Entity::all()` listing names and codes and filtering by category.
-- A Composer-free integration in `dist/vinti4net-standalone.php` for PHP 8.1+.
 - Regression tests for signed errors, unsigned cancellations, injected cancellation flags, currency conversion, entities and receipt rendering.
 
 ### Fixed

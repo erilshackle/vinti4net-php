@@ -7,18 +7,13 @@ namespace Tests\Integration;
 use Erilshk\Sisp\Vinti4Net;
 use PHPUnit\Framework\TestCase;
 
-require_once __DIR__ . '/../../dist/vinti4net-standalone.php';
-
 final class StatusSecurityTest extends TestCase
 {
     private function assertStatus(string $expected, array $payload): void
     {
         $result = (new Vinti4Net('POS', 'AUTH'))->processResponse($payload);
-        $standalone = (new \Vinti4Net('POS', 'AUTH'))->processResponse($payload);
         self::assertSame($expected, $result->status);
-        self::assertSame($expected, $standalone['status']);
         self::assertSame($expected === 'SUCCESS', $result->isSuccess());
-        self::assertSame($expected === 'SUCCESS', $standalone['success']);
     }
 
     public function testCancellationHasNoFingerprint(): void
