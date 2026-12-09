@@ -48,7 +48,7 @@ O `clearingPeriod` é o período contabilístico no qual a transação ocorreu. 
 
 | Parâmetro | Tipo | Regra |
 | --- | --- | --- |
-| `amount` | `float|string` | Inteiro positivo, até 13 dígitos |
+| `amount` | `float\|string` | Inteiro positivo, até 13 dígitos |
 | `transactionID` | `string` | Até 8 caracteres alfanuméricos |
 | `clearingPeriod` | `string` | Numérico, até 4 dígitos |
 

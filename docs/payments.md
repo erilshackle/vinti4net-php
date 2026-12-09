@@ -55,8 +55,8 @@ Se passar dados de billing, informe os campos necessários de faturação. Consu
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 | --- | --- | --- | --- |
-| `amount` | `float|string` | Sim | Montante inteiro positivo, até 13 dígitos |
-| `billing` | `array|Billing` | Sim, argumento explícito | Dados opcionais de billing; passe `[]` para não os enviar |
+| `amount` | `float\|string` | Sim | Montante inteiro positivo, até 13 dígitos |
+| `billing` | `array\|Billing` | Sim, argumento explícito | Dados opcionais de billing; passe `[]` para não os enviar |
 | `currency` | `string` | Não | Moeda da operação; o padrão é `Currency::CVE` (`'132'`) |
 
 Embora a assinatura mantenha `float` por compatibilidade da v2, o valor precisa chegar como inteiro. Use `1500`, não `1500.00` nem `13,51`.
@@ -77,7 +77,7 @@ $sdk->prepareServicePayment(
 
 | Parâmetro | Tipo | Descrição |
 | --- | --- | --- |
-| `amount` | `float|string` | Montante inteiro positivo |
+| `amount` | `float\|string` | Montante inteiro positivo |
 | `entity` | `int` | Código numérico da entidade |
 | `number` | `string` | Referência numérica com até 9 dígitos |
 
