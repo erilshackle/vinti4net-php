@@ -18,12 +18,6 @@ composer require erilshk/vinti4net:^2.5
 
 Requer PHP 8.1 ou superior.
 
-**Sem Composer:** descarregue o ficheiro abaixo e inclua-o com `require_once`:
-
-[Descarregar vinti4net-standalone.php](https://github.com/erilshackle/vinti4net-php/raw/refs/heads/main/dist/vinti4net-standalone.php)
-
-A versão standalone utiliza a classe global `Vinti4Net`, não requer Composer e devolve respostas em arrays. Inclui operações com token; os exemplos deste README utilizam a API Composer.
-
 ## Compra com 3D Secure
 
 O exemplo prepara uma compra de **1 500 CVE** com os dados de faturação do cliente e gera o formulário de pagamento da SISP.
