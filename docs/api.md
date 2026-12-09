@@ -37,14 +37,14 @@ new Vinti4Net(
 | `setRequestParams(array $params)` | `self` | Configura parâmetros permitidos |
 | `setMerchant(string $reference, ?string $session = null)` | `self` | Define referência e sessão |
 | `generateMerchantRef(bool $random = false)` (estático) | `string` | Gera uma referência de 15 caracteres; a aplicação continua responsável pela unicidade |
-| `preparePurchase(float|string $amount, array|Billing $billing, string $currency = Currency::CVE)` | `static` | Prepara compra; passe `[]` para não enviar billing |
-| `prepareServicePayment(float|string $amount, int $entity, string $number)` | `static` | Prepara pagamento de serviço |
-| `prepareRecharge(float|string $amount, int $entity, string $number)` | `static` | Prepara recarga |
-| `prepareRefund(float|string $amount, string $transactionID, string $clearingPeriod)` | `static` | Prepara reembolso |
-| `prepareTokenRequest(float|string $minimumAmount)` | `static` | Prepara adesão; o mínimo não é debitado no enrollment |
-| `prepareTokenPurchase(string $token, float|string $amount)` | `static` | Prepara compra com token existente |
-| `prepareTokenServicePayment(string $token, float|string $amount, int $entity, string $number)` | `static` | Prepara pagamento de serviço com token |
-| `prepareTokenRecharge(string $token, float|string $amount, int $entity, string $number)` | `static` | Prepara recarga com token |
+| `preparePurchase(float\|string $amount, array\|Billing $billing, string $currency = Currency::CVE)` | `static` | Prepara compra; passe `[]` para não enviar billing |
+| `prepareServicePayment(float\|string $amount, int $entity, string $number)` | `static` | Prepara pagamento de serviço |
+| `prepareRecharge(float\|string $amount, int $entity, string $number)` | `static` | Prepara recarga |
+| `prepareRefund(float\|string $amount, string $transactionID, string $clearingPeriod)` | `static` | Prepara reembolso |
+| `prepareTokenRequest(float\|string $minimumAmount)` | `static` | Prepara adesão; o mínimo não é debitado no enrollment |
+| `prepareTokenPurchase(string $token, float\|string $amount)` | `static` | Prepara compra com token existente |
+| `prepareTokenServicePayment(string $token, float\|string $amount, int $entity, string $number)` | `static` | Prepara pagamento de serviço com token |
+| `prepareTokenRecharge(string $token, float\|string $amount, int $entity, string $number)` | `static` | Prepara recarga com token |
 | `prepareTokenCancellation(string $token)` | `static` | Prepara cancelamento com montante zero |
 | `createPaymentForm(string $responseUrl, string $lang = 'pt')` | `string` | Gera o formulário auto-submit |
 | `processResponse(array $postData)` | `Vinti4Response` | Processa o retorno da SISP; `10` indica estorno bem-sucedido |
@@ -212,7 +212,7 @@ if ($response->isSuccess()) {
 | Método | Descrição |
 | --- | --- |
 | `renderReceipt()` | Recibo padrão ou template personalizado |
-| `renderRefundReceipt(int|string $amount, ?string $originalTransactionId = null, array $data = [])` | Recibo de estorno aprovado; valor e ID original são fornecidos pela aplicação |
+| `renderRefundReceipt(int\|string $amount, ?string $originalTransactionId = null, array $data = [])` | Recibo de estorno aprovado; valor e ID original são fornecidos pela aplicação |
 | `renderDccReceipt()` | Recibo DCC com dados retornados pela SISP |
 | `generateReceiptHtml()` | Compatibilidade da API v2 |
 | `generateReceiptText()` | Recibo em texto simples |
